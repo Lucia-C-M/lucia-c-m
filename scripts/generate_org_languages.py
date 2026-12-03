@@ -1,3 +1,56 @@
+# ============================================================
+# GITHUB LANGUAGE STATISTICS
+# ============================================================
+#
+# DESCRIPCIÓN:
+# Script encargado de recopilar y procesar las estadísticas
+# de lenguajes de programación de los repositorios de GitHub.
+#
+# OBJETIVO:
+# Generar automáticamente dos tarjetas SVG independientes
+# para mostrar la distribución de lenguajes de programación:
+#
+# 1. PROYECTOS ACADÉMICOS
+#    Repositorios de las organizaciones:
+#    - 1DAM-Lucia-Cabadas
+#    - 2DAM-Lucia-Cabadas
+#
+# 2. PROYECTOS PERSONALES
+#    Repositorios propios de la cuenta personal de GitHub.
+#
+# CRITERIOS DE INCLUSIÓN:
+# - Repositorios públicos, privados e internos accesibles.
+# - Repositorios pertenecientes a los propietarios configurados.
+#
+# CRITERIOS DE EXCLUSIÓN:
+# - Repositorios que sean forks.
+# - Repositorios incluidos en EXCLUDED_REPOSITORIES.
+# - Dependencias, código generado y documentación,
+#   según las reglas de GitHub Linguist configuradas
+#   en los archivos .gitattributes de cada repositorio.
+#
+# FUNCIONAMIENTO:
+# - Consulta la GitHub REST API mediante autenticación.
+# - Obtiene los repositorios de cada propietario.
+# - Recupera los bytes correspondientes a cada lenguaje.
+# - Agrupa y calcula los porcentajes de utilización.
+# - Genera dos tarjetas SVG con la paleta Tokyo Night.
+#
+# AUTENTICACIÓN Y SEGURIDAD:
+# - Utiliza Fine-grained Personal Access Tokens.
+# - Los tokens se reciben mediante variables de entorno.
+# - Las credenciales se almacenan en GitHub Actions Secrets.
+# - No se incluyen credenciales directamente en el código.
+#
+# AUTOMATIZACIÓN:
+# La ejecución se programa mediante GitHub Actions.
+# Los resultados se actualizan automáticamente en el perfil.
+#
+# ARCHIVOS GENERADOS:
+# - profile/top-langs-class.svg
+# - profile/top-langs-personal.svg
+#
+# ============================================================
 
 import json
 import os
