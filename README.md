@@ -22,7 +22,10 @@ Estudiante de 2º Desarrollo de Aplicaciones Multiplataforma (DAM).
 
 ## 💻 Lenguajes de programación
 
-Estadísticas calculadas automáticamente a partir de los repositorios privados de mi organización **2DAM-Lucia-Cabadas**. Utilizo esta organización para guardar los proyectos, deberes y teorías de clase.
+Estadísticas calculadas automáticamente a partir de los repositorios privados de mi organización **2DAM-Lucia-Cabadas**. 
+
+Utilizo esta organización para guardar los proyectos, deberes y teoría explicada en clase (está en proceso de actualización constante).
+
 Estas estadísticas solo tienen en cuenta los archivos subidos a esos repositorios.
 
 ![Lenguajes de programación](profile/top-langs.svg)
