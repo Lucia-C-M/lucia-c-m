@@ -54,7 +54,7 @@ Las tarjetas muestran la distribución de lenguajes en cada categoría, no una v
 </table>
 
 
-## 🏆 <a href="`https://www.credly.com/users/lucia-cabadas/badges/credly`">Certificaciones</a>
+## 🏆 <a href="https://www.credly.com/users/lucia-cabadas/badges/credly">Certificaciones</a>
 
 Mis certificaciones y acreditaciones profesionales.
 
