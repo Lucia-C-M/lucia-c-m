@@ -5,14 +5,14 @@ Estudiante de 2º Desarrollo de Aplicaciones Multiplataforma (DAM).
 ## 🔗 Conecta conmigo
 
 <p align="center">
-  <a href="www.linkedin.com/in/luciacabadas"  target="_blank">
+  <a href="https://www.linkedin.com/in/luciacabadas"  target="_blank">
     <img src="https://delivery-p143253-e1476319.adobeaemcloud.com/adobe/assets/urn:aaid:aem:e7a55800-0e61-468d-9c5a-78a5ba50321c/original/as/brandg-linkedinlogo-hero-logo-dsk-v01-png-original.png"
       height="35"
       alt="LinkedIn" 
       align="middle"
     />
   </a>
-  <a href="www.linkedin.com/in/luciacabadas"  target="_blank">
+  <a href="https://www.linkedin.com/in/luciacabadas"  target="_blank">
     luciacabadas
   </a>
 </p>
