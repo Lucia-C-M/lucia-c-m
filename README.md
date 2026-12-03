@@ -35,7 +35,7 @@ Mis certificaciones y acreditaciones profesionales.
   <a href="https://www.credly.com/badges/d2582e76-fc29-4d9d-b61e-36f45c16ccf9/public_url">
     <img src="https://images.credly.com/size/110x110/images/5321708b-1e31-4705-97b0-df8a929ef89b/ITS-Badges_Java_1200px.png" width="120" alt="IT Specialist Java"/>
   </a>
-  <a href="[URL_CREDLY_AWS_1](https://www.credly.com/badges/189514bf-f1ef-4f93-a87d-60f4291f7839/public_url)">
+  <a href="https://www.credly.com/badges/189514bf-f1ef-4f93-a87d-60f4291f7839/public_url">
     <img src="https://images.credly.com/size/110x110/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" width="120" alt="AWS Certified Cloud Practitioner"/>
   </a>
   <a href="https://www.credly.com/badges/f677574d-00e9-43f1-81e6-351a1b7a65d1/public_url">
