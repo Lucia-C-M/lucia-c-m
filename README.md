@@ -1,4 +1,14 @@
-## Hi there 👋
+# ¡Hola! 👋 Soy Lucía
+
+Estudiante de Desarrollo de Aplicaciones Multiplataforma (DAM).
+
+## 💻 Lenguajes de programación
+
+Estadísticas calculadas automáticamente a partir de los repositorios privados de mi organización **2DAM-Lucia-Cabadas**.
+
+![Lenguajes de programación](profile/top-langs.svg)
+
+
 
 <!--
 **Lucia-C-M/lucia-c-m** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
