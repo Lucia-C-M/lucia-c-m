@@ -54,7 +54,7 @@ Las tarjetas muestran la distribución de lenguajes en cada categoría, no una v
 </table>
 
 
-## 🏆 Certificaciones
+## 🏆 <a href="`https://www.credly.com/users/lucia-cabadas/badges/credly`">Certificaciones</a>
 
 Mis certificaciones y acreditaciones profesionales.
 
@@ -72,7 +72,6 @@ Mis certificaciones y acreditaciones profesionales.
     <img src="https://images.credly.com/size/110x110/images/fcafd0c9-42da-4703-a191-0c397203dc1b/blob" width="120" alt="AWS Academy Graduate - Cloud Architecting - Training Badge"/>
   </a>
 </p>
-
 
 
 
