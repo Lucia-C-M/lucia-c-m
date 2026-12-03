@@ -7,12 +7,45 @@ import urllib.error
 from pathlib import Path
 from collections import defaultdict
 
+# ============================================================
+# ESTADÍSTICAS GLOBALES DE LENGUAJES DE GITHUB
+# ============================================================
+#
+# Este script obtiene información sobre los lenguajes utilizados
+# en los repositorios accesibles mediante la GitHub REST API.
+#
+# El objetivo es generar estadísticas independientes para:
+#
+# 1. Proyectos académicos:
+#    Repositorios de las organizaciones 1DAM y 2DAM.
+#
+# 2. Proyectos personales:
+#    Repositorios propios de la cuenta personal.
+#
+# CRITERIOS DE INCLUSIÓN:
+# - Repositorios públicos, privados e internos accesibles.
+# - Repositorios propios y de las organizaciones seleccionadas.
+#
+# CRITERIOS DE EXCLUSIÓN:
+# - Repositorios que sean forks.
+# - Dependencias, código generado y documentación,
+#   según las reglas configuradas en .gitattributes.
+#
+# RESULTADO:
+# - Dos tarjetas SVG generadas automáticamente.
+# - Actualización programada mediante GitHub Actions.
+#
+# AUTENTICACIÓN:
+# - Los tokens se almacenan en GitHub Secrets.
+# - Nunca se incluyen credenciales directamente en el código.
+#
+# ============================================================
+
 
 # ============================================================
 # 1. CONFIGURACIÓN
 # ============================================================
 
-ORG = "2DAM-Lucia-Cabadas"
 TOKEN = os.environ.get("STATS_TOKEN")
 
 OUTPUT = Path("profile/top-langs.svg")
@@ -81,19 +114,21 @@ def github_get(url):
             f"Error de conexión con GitHub: {error.reason}"
         ) from error
 
-
 # ============================================================
-# 3. OBTENER TODOS LOS REPOSITORIOS PRIVADOS
+# 3. OBTENER TODOS LOS REPOSITORIOS ACCESIBLES
 # ============================================================
 
-def get_private_repositories():
+def get_repositories():
     repositories = []
     page = 1
 
     while True:
         url = (
-            f"{API_BASE}/orgs/{ORG}/repos"
-            f"?type=private&per_page=100&page={page}"
+            f"{API_BASE}/user/repos"
+            f"?visibility=all"
+            f"&affiliation=owner,collaborator,organization_member"
+            f"&per_page=100"
+            f"&page={page}"
         )
 
         batch = github_get(url)
@@ -110,18 +145,88 @@ def get_private_repositories():
 
         page += 1
 
-    # Comprobación adicional de seguridad:
-    # solo aceptar repositorios privados de esta organización.
-    return [
-        repo for repo in repositories
-        if repo.get("private") is True
-        and repo.get("owner", {}).get("login", "").lower() == ORG.lower()
+    # Evitar duplicados.
+    unique_repositories = {
+        repo["full_name"].lower(): repo
+        for repo in repositories
+    }
+
+    # Excluir forks.
+    repositories = [
+        repo for repo in unique_repositories.values()
+        if not repo.get("fork", False)
     ]
+
+    return repositories
 
 
 # ============================================================
 # 4. SUMAR LOS BYTES DE CADA LENGUAJE
 # ============================================================
+
+        # ============================================================
+        # NOTAS: EXCLUSIONES DE LINGUIST
+        # ============================================================
+        #
+        # IMPORTANTE:
+        # Las reglas de exclusión NO se aplican escribiéndolas aquí.
+        # Este bloque es únicamente una guía de referencia.
+        #
+        # Para aplicar exclusiones a archivos o carpetas concretas,
+        # hay que crear un archivo REAL llamado ".gitattributes"
+        # en la raíz del repositorio correspondiente.
+        #
+        # EJEMPLOS DE REGLAS PARA .gitattributes:
+        #
+        # 1. EXCLUIR UNA CARPETA COMPLETA:
+        #
+        #    docs/**              linguist-documentation
+        #    node_modules/**      linguist-vendored
+        #    dist/**              linguist-generated
+        #
+        # 2. EXCLUIR ARCHIVOS POR SU EXTENSIÓN:
+        #
+        #    *.min.js             linguist-generated
+        #    *.min.css            linguist-generated
+        #    *.generated.py       linguist-generated
+        #
+        # 3. EXCLUIR UN ARCHIVO CONCRETO:
+        #
+        #    ruta/archivo.py      linguist-generated
+        #
+        # 4. EXCLUIR UNA CARPETA CONCRETA DE DOCUMENTACIÓN:
+        #
+        #    documentation/**     linguist-documentation
+        #
+        # TIPOS DE EXCLUSIÓN:
+        #
+        #    linguist-vendored       Dependencias y código de terceros.
+        #    linguist-generated      Código generado o compilado.
+        #    linguist-documentation  Documentación.
+        #
+        # A TENER EN CUENTA:
+        #
+        # - El archivo .gitattributes debe estar en cada repositorio
+        #   donde queramos aplicar esas reglas.
+        # - Hay que subirlo mediante commit y push.
+        # - Las reglas pueden afectar a carpetas completas o a archivos
+        #   individuales.
+        # - No basta con copiar estas reglas en este archivo Python.
+        #
+        # EXCLUIR UN REPOSITORIO ENTERO:
+        #
+        # Para excluir un repositorio completo de las estadísticas,
+        # es preferible añadir su nombre a una lista de exclusión
+        # en la configuración de este script.
+        #
+        # Ejemplo orientativo:
+        #
+        # EXCLUDED_REPOSITORIES = {
+        #     "usuario/repositorio",
+        #     "organizacion/repositorio",
+        # }
+        #
+        # ============================================================
 
 def calculate_languages(repositories):
     totals = defaultdict(int)
@@ -193,7 +298,7 @@ def generate_svg(languages, repository_count):
       <text x="28" y="62" fill="#a9b1d6"
             font-size="12"
             font-family="Segoe UI, Arial, sans-serif">
-        2DAM-Lucia-Cabadas · Private repositories only
+        2DAM-Lucia-Cabadas · All accessible repositories
       </text>
     """)
 
@@ -201,7 +306,7 @@ def generate_svg(languages, repository_count):
         f'<text x="{width - 28}" y="39" text-anchor="end" '
         f'fill="#7aa2f7" font-size="12" '
         f'font-family="Segoe UI, Arial, sans-serif">'
-        f'{repository_count} private repositories'
+        f'{repository_count} repositories'
         f'</text>'
     )
 
@@ -269,18 +374,18 @@ def main():
             "No se ha encontrado el secreto STATS_TOKEN."
         )
 
-    print(f"Consultando organización: {ORG}")
+    print("Consultando repositorios accesibles de GitHub...")
 
-    repositories = get_private_repositories()
-
+    repositories = get_repositories()
+    
     print(
-        f"Repositorios privados encontrados: "
+        f"Repositorios accesibles encontrados: "
         f"{len(repositories)}"
     )
 
     if not repositories:
         raise RuntimeError(
-            "No se han encontrado repositorios privados accesibles. "
+            "No se han encontrado repositorios accesibles. "
             "Se conserva la tarjeta anterior."
         )
 
