@@ -28,7 +28,9 @@ Utilizo esta organización para guardar los proyectos, deberes y teoría explica
 
 Estas estadísticas solo tienen en cuenta los archivos subidos a esos repositorios.
 
-![Lenguajes de programación](profile/top-langs.svg)
+![Lenguajes de proyectos académicos](profile/top-langs-class.svg)
+
+![Lenguajes de proyectos personales](profile/top-langs-personal.svg)
 
 ## 🏆 Certificaciones
 
