@@ -39,17 +39,16 @@ Las tarjetas muestran la distribución de lenguajes en cada categoría, no una v
     <td align="center" width="50%">
       <strong>🎓 Proyectos académicos</strong><br>
       <img
-        src="profile/top-langs-class.svg?v=2"
+        src="https://raw.githubusercontent.com/Lucia-C-M/lucia-c-m/main/profile/top-langs-class.svg?v=3"
         width="100%"
         alt="Lenguajes de proyectos académicos">
     </td>
     <td align="center" width="50%">
       <strong>💡 Proyectos personales</strong><br>
       <img
-        <img
-          src="profile/top-langs-personal.svg?v=2"
-          width="100%"
-          alt="Lenguajes de proyectos personales">
+        src="https://raw.githubusercontent.com/Lucia-C-M/lucia-c-m/main/profile/top-langs-personal.svg?v=3"
+        width="100%"
+        alt="Lenguajes de proyectos personales">
     </td>
   </tr>
 </table>
