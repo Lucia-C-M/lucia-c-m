@@ -7,53 +7,39 @@ import urllib.error
 from pathlib import Path
 from collections import defaultdict
 
-# ============================================================
-# ESTADÍSTICAS GLOBALES DE LENGUAJES DE GITHUB
-# ============================================================
-#
-# Este script obtiene información sobre los lenguajes utilizados
-# en los repositorios accesibles mediante la GitHub REST API.
-#
-# El objetivo es generar estadísticas independientes para:
-#
-# 1. Proyectos académicos:
-#    Repositorios de las organizaciones 1DAM y 2DAM.
-#
-# 2. Proyectos personales:
-#    Repositorios propios de la cuenta personal.
-#
-# CRITERIOS DE INCLUSIÓN:
-# - Repositorios públicos, privados e internos accesibles.
-# - Repositorios propios y de las organizaciones seleccionadas.
-#
-# CRITERIOS DE EXCLUSIÓN:
-# - Repositorios que sean forks.
-# - Dependencias, código generado y documentación,
-#   según las reglas configuradas en .gitattributes.
-#
-# RESULTADO:
-# - Dos tarjetas SVG generadas automáticamente.
-# - Actualización programada mediante GitHub Actions.
-#
-# AUTENTICACIÓN:
-# - Los tokens se almacenan en GitHub Secrets.
-# - Nunca se incluyen credenciales directamente en el código.
-#
-# ============================================================
-
 
 # ============================================================
 # 1. CONFIGURACIÓN
 # ============================================================
 
-TOKEN = os.environ.get("STATS_TOKEN")
-
-OUTPUT = Path("profile/top-langs.svg")
+TOKEN_PERSONAL = os.environ.get("STATS_TOKEN_PERSONAL")
+TOKEN_1DAM = os.environ.get("STATS_TOKEN_1DAM")
+TOKEN_2DAM = os.environ.get("STATS_TOKEN_2DAM")
 
 API_BASE = "https://api.github.com"
 API_VERSION = "2022-11-28"
 
+PERSONAL_OWNER = "Lucia-C-M"
+
+ORG_1DAM = "1DAM-Lucia-Cabadas"
+ORG_2DAM = "2DAM-Lucia-Cabadas"
+
+OUTPUT_CLASS = Path("profile/top-langs-class.svg")
+OUTPUT_PERSONAL = Path("profile/top-langs-personal.svg")
+
 MAX_LANGUAGES = 10
+
+# Repositorios completos que no deben aparecer en las estadísticas.
+# Escribe el propietario y el repositorio separados por /.
+#
+# Ejemplo:
+# EXCLUDED_REPOSITORIES = {
+#     "lucia-c-m/repositorio-pruebas",
+#     "2dam-lucia-cabadas/repositorio-temporal",
+# }
+
+EXCLUDED_REPOSITORIES = set()
+
 
 # Paleta Tokyo Night
 COLORS = {
@@ -77,8 +63,12 @@ COLORS = {
 }
 
 FALLBACK_COLORS = [
-    "#7aa2f7", "#bb9af7", "#7dcfff",
-    "#9ece6a", "#e0af68", "#f7768e",
+    "#7aa2f7",
+    "#bb9af7",
+    "#7dcfff",
+    "#9ece6a",
+    "#e0af68",
+    "#f7768e",
 ]
 
 
@@ -86,16 +76,19 @@ FALLBACK_COLORS = [
 # 2. PETICIONES A LA API DE GITHUB
 # ============================================================
 
-def github_get(url):
+def github_get(url, token):
     """Realiza una petición autenticada a la API de GitHub."""
+
+    if not token:
+        raise RuntimeError("Falta un token de GitHub.")
 
     request = urllib.request.Request(
         url,
         headers={
             "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {TOKEN}",
+            "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": API_VERSION,
-            "User-Agent": "Organization-Languages-Stats",
+            "User-Agent": "GitHub-Language-Stats",
         },
     )
 
@@ -114,11 +107,14 @@ def github_get(url):
             f"Error de conexión con GitHub: {error.reason}"
         ) from error
 
+
 # ============================================================
-# 3. OBTENER TODOS LOS REPOSITORIOS ACCESIBLES
+# 3. OBTENER REPOSITORIOS
 # ============================================================
 
-def get_repositories():
+def get_personal_repositories():
+    """Obtiene los repositorios propios de la cuenta personal."""
+
     repositories = []
     page = 1
 
@@ -126,16 +122,16 @@ def get_repositories():
         url = (
             f"{API_BASE}/user/repos"
             f"?visibility=all"
-            f"&affiliation=owner,collaborator,organization_member"
+            f"&affiliation=owner"
             f"&per_page=100"
             f"&page={page}"
         )
 
-        batch = github_get(url)
+        batch = github_get(url, TOKEN_PERSONAL)
 
         if not isinstance(batch, list):
             raise RuntimeError(
-                "La respuesta de repositorios no tiene el formato esperado."
+                "Respuesta inesperada al consultar repositorios personales."
             )
 
         repositories.extend(batch)
@@ -145,101 +141,136 @@ def get_repositories():
 
         page += 1
 
-    # Evitar duplicados.
+    # Comprobar que son repositorios de la cuenta personal.
+    repositories = [
+        repo for repo in repositories
+        if repo.get("owner", {}).get("login", "").lower()
+        == PERSONAL_OWNER.lower()
+    ]
+
+    return filter_repositories(repositories)
+
+
+def get_organization_repositories(org, token):
+    """Obtiene todos los repositorios accesibles de una organización."""
+
+    repositories = []
+    page = 1
+
+    while True:
+        url = (
+            f"{API_BASE}/orgs/{org}/repos"
+            f"?type=all"
+            f"&per_page=100"
+            f"&page={page}"
+        )
+
+        batch = github_get(url, token)
+
+        if not isinstance(batch, list):
+            raise RuntimeError(
+                f"Respuesta inesperada al consultar {org}."
+            )
+
+        repositories.extend(batch)
+
+        if len(batch) < 100:
+            break
+
+        page += 1
+
+    return filter_repositories(repositories)
+
+
+def filter_repositories(repositories):
+    """Elimina duplicados, forks y repositorios excluidos."""
+
     unique_repositories = {
         repo["full_name"].lower(): repo
         for repo in repositories
     }
 
-    # Excluir forks.
-    repositories = [
-        repo for repo in unique_repositories.values()
+    return [
+        repo
+        for repo in unique_repositories.values()
         if not repo.get("fork", False)
+        and repo["full_name"].lower() not in {
+            name.lower() for name in EXCLUDED_REPOSITORIES
+        }
     ]
 
-    return repositories
+
+# ============================================================
+# 4. EXCLUSIONES DE LINGUIST
+# ============================================================
+#
+# Esta sección es una guía. Las reglas reales se configuran
+# en un archivo llamado .gitattributes en cada repositorio.
+#
+# EJEMPLOS DE REGLAS PARA .gitattributes:
+#
+# 1. EXCLUIR CARPETAS COMPLETAS:
+#
+#    docs/**              linguist-documentation
+#    node_modules/**      linguist-vendored
+#    dist/**              linguist-generated
+#
+# 2. EXCLUIR ARCHIVOS POR EXTENSIÓN:
+#
+#    *.min.js             linguist-generated
+#    *.min.css            linguist-generated
+#    *.generated.py       linguist-generated
+#
+# 3. EXCLUIR UN ARCHIVO CONCRETO:
+#
+#    ruta/archivo.py      linguist-generated
+#
+# 4. EXCLUIR UNA CARPETA DE DOCUMENTACIÓN:
+#
+#    documentation/**     linguist-documentation
+#
+# TIPOS DE EXCLUSIÓN:
+#
+#    linguist-vendored       Dependencias y código de terceros.
+#    linguist-generated      Código generado o compilado.
+#    linguist-documentation  Documentación.
+#
+# IMPORTANTE:
+# - El archivo .gitattributes debe estar en cada repositorio
+#   donde queramos aplicar las reglas.
+# - Hay que subirlo mediante commit y push.
+# - Las reglas pueden afectar a carpetas completas o archivos.
+# - No basta con escribirlas en este script.
+#
+# EXCLUIR UN REPOSITORIO ENTERO:
+#
+# Utilizar EXCLUDED_REPOSITORIES en la configuración inicial.
+# Añadir el nombre completo: propietario/repositorio.
+#
+# ============================================================
 
 
 # ============================================================
-# 4. SUMAR LOS BYTES DE CADA LENGUAJE
+# 5. CALCULAR LOS LENGUAJES
 # ============================================================
 
-        # ============================================================
-        # NOTAS: EXCLUSIONES DE LINGUIST
-        # ============================================================
-        #
-        # IMPORTANTE:
-        # Las reglas de exclusión NO se aplican escribiéndolas aquí.
-        # Este bloque es únicamente una guía de referencia.
-        #
-        # Para aplicar exclusiones a archivos o carpetas concretas,
-        # hay que crear un archivo REAL llamado ".gitattributes"
-        # en la raíz del repositorio correspondiente.
-        #
-        # EJEMPLOS DE REGLAS PARA .gitattributes:
-        #
-        # 1. EXCLUIR UNA CARPETA COMPLETA:
-        #
-        #    docs/**              linguist-documentation
-        #    node_modules/**      linguist-vendored
-        #    dist/**              linguist-generated
-        #
-        # 2. EXCLUIR ARCHIVOS POR SU EXTENSIÓN:
-        #
-        #    *.min.js             linguist-generated
-        #    *.min.css            linguist-generated
-        #    *.generated.py       linguist-generated
-        #
-        # 3. EXCLUIR UN ARCHIVO CONCRETO:
-        #
-        #    ruta/archivo.py      linguist-generated
-        #
-        # 4. EXCLUIR UNA CARPETA CONCRETA DE DOCUMENTACIÓN:
-        #
-        #    documentation/**     linguist-documentation
-        #
-        # TIPOS DE EXCLUSIÓN:
-        #
-        #    linguist-vendored       Dependencias y código de terceros.
-        #    linguist-generated      Código generado o compilado.
-        #    linguist-documentation  Documentación.
-        #
-        # A TENER EN CUENTA:
-        #
-        # - El archivo .gitattributes debe estar en cada repositorio
-        #   donde queramos aplicar esas reglas.
-        # - Hay que subirlo mediante commit y push.
-        # - Las reglas pueden afectar a carpetas completas o a archivos
-        #   individuales.
-        # - No basta con copiar estas reglas en este archivo Python.
-        #
-        # EXCLUIR UN REPOSITORIO ENTERO:
-        #
-        # Para excluir un repositorio completo de las estadísticas,
-        # es preferible añadir su nombre a una lista de exclusión
-        # en la configuración de este script.
-        #
-        # Ejemplo orientativo:
-        #
-        # EXCLUDED_REPOSITORIES = {
-        #     "usuario/repositorio",
-        #     "organizacion/repositorio",
-        # }
-        #
-        # ============================================================
+def calculate_languages(repositories, token):
+    """Suma los bytes de cada lenguaje en los repositorios."""
 
-def calculate_languages(repositories):
     totals = defaultdict(int)
 
     for repository in repositories:
         owner = repository["owner"]["login"]
         name = repository["name"]
 
-        url = (
-            f"{API_BASE}/repos/{owner}/{name}/languages"
-        )
+        url = f"{API_BASE}/repos/{owner}/{name}/languages"
 
-        languages = github_get(url)
+        languages = github_get(url, token)
+
+        if not isinstance(languages, dict):
+            raise RuntimeError(
+                f"Respuesta inesperada de lenguajes: {owner}/{name}"
+            )
 
         for language, byte_count in languages.items():
             totals[language] += byte_count
@@ -247,18 +278,29 @@ def calculate_languages(repositories):
     return dict(totals)
 
 
+def merge_languages(*language_groups):
+    """Combina los resultados de varios grupos de lenguajes."""
+
+    totals = defaultdict(int)
+
+    for group in language_groups:
+        for language, byte_count in group.items():
+            totals[language] += byte_count
+
+    return dict(totals)
+
+
 # ============================================================
-# 5. GENERAR LA TARJETA SVG
+# 6. GENERAR TARJETAS SVG
 # ============================================================
 
-def generate_svg(languages, repository_count):
+def generate_svg(languages, repository_count, title, subtitle):
 
     total_bytes = sum(languages.values())
 
     if total_bytes <= 0:
         raise RuntimeError(
-            "No se han encontrado datos de lenguajes. "
-            "No se modificará la tarjeta existente."
+            f"No hay datos de lenguajes para generar: {title}"
         )
 
     ordered = sorted(
@@ -282,32 +324,37 @@ def generate_svg(languages, repository_count):
         f'role="img" aria-labelledby="title desc">'
     )
 
-    elements.append("""
-      <title id="title">Lenguajes de programación de 2DAM-Lucía-Cabadas</title>
-      <desc id="desc">Distribución de lenguajes en los repositorios privados de la organización.</desc>
-      <rect width="100%" height="100%" rx="14"
-            fill="#1a1b26" stroke="#414868"/>
-    """)
+    elements.append(
+        f'<title id="title">{html.escape(title)}</title>'
+        f'<desc id="desc">'
+        f'Distribución de lenguajes en {repository_count} repositorios.'
+        f'</desc>'
+        f'<rect width="100%" height="100%" rx="14" '
+        f'fill="#1a1b26" stroke="#414868"/>'
+    )
 
-    elements.append("""
-      <text x="28" y="39" fill="#c0caf5"
-            font-size="21" font-weight="bold"
-            font-family="Segoe UI, Arial, sans-serif">
-        Top Languages
-      </text>
-      <text x="28" y="62" fill="#a9b1d6"
-            font-size="12"
-            font-family="Segoe UI, Arial, sans-serif">
-        2DAM-Lucia-Cabadas · All accessible repositories
-      </text>
-    """)
+    elements.append(
+        '<text x="28" y="39" fill="#c0caf5" '
+        'font-size="21" font-weight="bold" '
+        'font-family="Segoe UI, Arial, sans-serif">'
+        f'{html.escape(title)}'
+        '</text>'
+    )
+
+    elements.append(
+        '<text x="28" y="62" fill="#a9b1d6" '
+        'font-size="12" '
+        'font-family="Segoe UI, Arial, sans-serif">'
+        f'{html.escape(subtitle)}'
+        '</text>'
+    )
 
     elements.append(
         f'<text x="{width - 28}" y="39" text-anchor="end" '
         f'fill="#7aa2f7" font-size="12" '
         f'font-family="Segoe UI, Arial, sans-serif">'
         f'{repository_count} repositories'
-        f'</text>'
+        '</text>'
     )
 
     bar_x = 175
@@ -317,7 +364,6 @@ def generate_svg(languages, repository_count):
     for index, (language, byte_count) in enumerate(ordered):
 
         y = 105 + index * row_height
-
         percentage = byte_count / total_bytes * 100
 
         color = COLORS.get(
@@ -364,62 +410,140 @@ def generate_svg(languages, repository_count):
 
 
 # ============================================================
-# 6. EJECUCIÓN PRINCIPAL
+# 7. GUARDAR LOS ARCHIVOS SVG
+# ============================================================
+
+def save_svg(output, content):
+    """Guarda el SVG mediante un archivo temporal."""
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    temporary_output = output.with_suffix(".svg.tmp")
+
+    temporary_output.write_text(
+        content,
+        encoding="utf-8"
+    )
+
+    temporary_output.replace(output)
+
+
+# ============================================================
+# 8. EJECUCIÓN PRINCIPAL
 # ============================================================
 
 def main():
 
-    if not TOKEN:
-        raise RuntimeError(
-            "No se ha encontrado el secreto STATS_TOKEN."
-        )
+    required_tokens = {
+        "STATS_TOKEN_PERSONAL": TOKEN_PERSONAL,
+        "STATS_TOKEN_1DAM": TOKEN_1DAM,
+        "STATS_TOKEN_2DAM": TOKEN_2DAM,
+    }
 
-    print("Consultando repositorios accesibles de GitHub...")
+    for name, value in required_tokens.items():
+        if not value:
+            raise RuntimeError(
+                f"No se ha encontrado el secreto {name}."
+            )
 
-    repositories = get_repositories()
-    
+    print("Consultando repositorios personales...")
+
+    personal_repositories = get_personal_repositories()
+
     print(
-        f"Repositorios accesibles encontrados: "
-        f"{len(repositories)}"
+        f"Repositorios personales: {len(personal_repositories)}"
     )
 
-    if not repositories:
+    print(f"Consultando organización {ORG_1DAM}...")
+
+    repositories_1dam = get_organization_repositories(
+        ORG_1DAM,
+        TOKEN_1DAM
+    )
+
+    print(
+        f"Repositorios 1DAM: {len(repositories_1dam)}"
+    )
+
+    print(f"Consultando organización {ORG_2DAM}...")
+
+    repositories_2dam = get_organization_repositories(
+        ORG_2DAM,
+        TOKEN_2DAM
+    )
+
+    print(
+        f"Repositorios 2DAM: {len(repositories_2dam)}"
+    )
+
+    class_repositories = {
+        repo["full_name"].lower(): repo
+        for repo in repositories_1dam + repositories_2dam
+    }
+
+    class_repositories = list(class_repositories.values())
+
+    if not personal_repositories:
         raise RuntimeError(
-            "No se han encontrado repositorios accesibles. "
-            "Se conserva la tarjeta anterior."
+            "No se han encontrado repositorios personales."
         )
 
-    languages = calculate_languages(repositories)
+    if not class_repositories:
+        raise RuntimeError(
+            "No se han encontrado repositorios académicos."
+        )
 
-    print("Lenguajes encontrados:")
+    print("Calculando lenguajes personales...")
 
-    for language, byte_count in sorted(
-        languages.items(),
-        key=lambda item: item[1],
-        reverse=True,
-    ):
-        print(f"  {language}: {byte_count:,} bytes")
-
-    svg = generate_svg(
-        languages,
-        len(repositories)
+    personal_languages = calculate_languages(
+        personal_repositories,
+        TOKEN_PERSONAL
     )
 
-    OUTPUT.parent.mkdir(
-        parents=True,
-        exist_ok=True
+    print("Calculando lenguajes académicos de 1DAM...")
+
+    languages_1dam = calculate_languages(
+        repositories_1dam,
+        TOKEN_1DAM
     )
 
-    temporary_output = OUTPUT.with_suffix(".svg.tmp")
+    print("Calculando lenguajes académicos de 2DAM...")
 
-    temporary_output.write_text(
-        svg,
-        encoding="utf-8"
+    languages_2dam = calculate_languages(
+        repositories_2dam,
+        TOKEN_2DAM
     )
 
-    temporary_output.replace(OUTPUT)
+    class_languages = merge_languages(
+        languages_1dam,
+        languages_2dam
+    )
 
-    print(f"Tarjeta generada correctamente: {OUTPUT}")
+    print("Preparando las dos tarjetas...")
+
+    class_svg = generate_svg(
+        class_languages,
+        len(class_repositories),
+        "Lenguajes de proyectos académicos",
+        "1DAM + 2DAM · Repositorios de clase"
+    )
+
+    personal_svg = generate_svg(
+        personal_languages,
+        len(personal_repositories),
+        "Lenguajes de proyectos personales",
+        "Lucia-C-M · Repositorios propios"
+    )
+
+    # Primero se generan ambas tarjetas.
+    # Solo se guardan cuando las dos se han generado correctamente.
+
+    save_svg(OUTPUT_CLASS, class_svg)
+    save_svg(OUTPUT_PERSONAL, personal_svg)
+
+    print("Tarjetas generadas correctamente:")
+    print(f"  - {OUTPUT_CLASS}")
+    print(f"  - {OUTPUT_PERSONAL}")
 
 
 if __name__ == "__main__":
