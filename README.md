@@ -22,15 +22,37 @@ Estudiante de 2º Desarrollo de Aplicaciones Multiplataforma (DAM).
 
 ## 💻 Lenguajes de programación
 
-Estadísticas calculadas automáticamente a partir de los repositorios privados de mi organización **2DAM-Lucia-Cabadas**. 
+Mis estadísticas de lenguajes se generan automáticamente a partir de los repositorios de GitHub y se actualizan diariamente.
 
-Utilizo esta organización para guardar los proyectos, deberes y teoría explicada en clase (está en proceso de actualización constante).
+Mantengo dos categorías independientes para diferenciar mi actividad:
 
-Estas estadísticas solo tienen en cuenta los archivos subidos a esos repositorios.
+- **Proyectos académicos:** ejercicios, prácticas, proyectos y apuntes desarrollados durante mi formación en 1.º y 2.º DAM, almacenados en las organizaciones correspondientes.
+- **Proyectos personales:** repositorios de desarrollo propio, experimentación y aprendizaje fuera del ámbito académico.
 
-![Lenguajes de proyectos académicos](profile/top-langs-class.svg)
+Las estadísticas se calculan a partir de los lenguajes detectados en los repositorios, excluyendo forks y los archivos o dependencias identificados como generados, documentación o código de terceros mediante GitHub Linguist.
 
-![Lenguajes de proyectos personales](profile/top-langs-personal.svg)
+Las tarjetas muestran la distribución de lenguajes en cada categoría, no una valoración de dominio o nivel de experiencia.
+
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>🎓 Proyectos académicos</strong><br>
+      <img
+        src="profile/top-langs-class.svg"
+        width="100%"
+        alt="Lenguajes de proyectos académicos">
+    </td>
+    <td align="center" width="50%">
+      <strong>💡 Proyectos personales</strong><br>
+      <img
+        src="profile/top-langs-personal.svg"
+        width="100%"
+        alt="Lenguajes de proyectos personales">
+    </td>
+  </tr>
+</table>
+
 
 ## 🏆 Certificaciones
 
