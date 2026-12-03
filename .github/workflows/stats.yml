@@ -1,3 +1,38 @@
+# ============================================================
+# GITHUB LANGUAGE STATISTICS - AUTOMATED WORKFLOW
+# ============================================================
+#
+# DESCRIPCIÓN:
+# Automatiza la ejecución del script encargado de generar
+# las estadísticas de lenguajes de programación de GitHub.
+#
+# FUNCIONAMIENTO:
+# 1. Descarga el repositorio del perfil.
+# 2. Proporciona los tres tokens mediante GitHub Secrets.
+# 3. Ejecuta scripts/generate_org_languages.py.
+# 4. Genera las tarjetas SVG académica y personal.
+# 5. Comprueba si existen cambios en los archivos generados.
+# 6. Guarda y publica los cambios mediante un commit.
+#
+# AUTENTICACIÓN:
+# Los tokens se almacenan como Repository Secrets:
+# - STATS_TOKEN_PERSONAL
+# - STATS_TOKEN_1DAM
+# - STATS_TOKEN_2DAM
+#
+# EJECUCIÓN:
+# - Automática: diariamente a las 02:23 UTC.
+# - Manual: mediante workflow_dispatch desde GitHub Actions.
+#
+# PERMISOS:
+# El workflow solo solicita permiso de escritura sobre
+# los contenidos del repositorio para publicar los SVG.
+#
+# RESULTADOS:
+# - profile/top-langs-class.svg
+# - profile/top-langs-personal.svg
+#
+# ============================================================
 
 name: Actualizar Lenguajes
 
