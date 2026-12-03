@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Generar tarjeta de lenguajes
-        uses: stats-organization/github-readme-stats-action@18510659a33223e4f9b76a85020f00e3d6e1005a # v2.0.2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: top-langs
           options: username=${{ github.repository_owner }}&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR&layout=compact&theme=tokyonight
