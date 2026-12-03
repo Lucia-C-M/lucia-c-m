@@ -93,36 +93,50 @@ MAX_LANGUAGES = 10
 
 EXCLUDED_REPOSITORIES = set()
 
+#------------------------------
+# Paleta Nord
+#-------------------------------
+# Colores generales de las tarjetas
+BACKGROUND_COLOR = "#2E3440"
+BORDER_COLOR = "#4C566A"
+BAR_BACKGROUND_COLOR = "#434C5E"
 
-# Paleta Tokyo Night
+TEXT_COLOR = "#ECEFF4"
+SECONDARY_TEXT_COLOR = "#D8DEE9"
+ACCENT_COLOR = "#88C0D0"
+
+# Colores asociados a cada lenguaje
 COLORS = {
-    "Python": "#ff9e64",
-    "JavaScript": "#e0af68",
-    "TypeScript": "#7aa2f7",
-    "HTML": "#f7768e",
-    "CSS": "#bb9af7",
-    "Java": "#f7768e",
-    "C": "#7dcfff",
-    "C++": "#e0af68",
-    "C#": "#9ece6a",
-    "PHP": "#bb9af7",
-    "SQL": "#7dcfff",
-    "Shell": "#9ece6a",
-    "PowerShell": "#7aa2f7",
-    "Jupyter Notebook": "#ff9e64",
-    "Kotlin": "#bb9af7",
-    "Go": "#7dcfff",
-    "Rust": "#f7768e",
+    "Python": "#D08770",
+    "JavaScript": "#EBCB8B",
+    "TypeScript": "#81A1C1",
+    "HTML": "#BF616A",
+    "CSS": "#B48EAD",
+    "Java": "#A3BE8C",
+    "C": "#88C0D0",
+    "C++": "#D08770",
+    "C#": "#B48EAD",
+    "PHP": "#81A1C1",
+    "SQL": "#EBCB8B",
+    "Shell": "#A3BE8C",
+    "PowerShell": "#81A1C1",
+    "Jupyter Notebook": "#D08770",
+    "Kotlin": "#B48EAD",
+    "Go": "#88C0D0",
+    "Rust": "#BF616A",
 }
 
+# Colores alternativos para lenguajes no incluidos arriba
 FALLBACK_COLORS = [
-    "#7aa2f7",
-    "#bb9af7",
-    "#7dcfff",
-    "#9ece6a",
-    "#e0af68",
-    "#f7768e",
+    "#88C0D0",
+    "#81A1C1",
+    "#A3BE8C",
+    "#B48EAD",
+    "#D08770",
+    "#EBCB8B",
+    "#BF616A",
 ]
+
 
 
 # ============================================================
@@ -347,7 +361,9 @@ def merge_languages(*language_groups):
 # 6. GENERAR TARJETAS SVG
 # ============================================================
 
+
 def generate_svg(languages, repository_count, title, subtitle):
+    """Genera una tarjeta SVG con la paleta Nord."""
 
     total_bytes = sum(languages.values())
 
@@ -377,39 +393,49 @@ def generate_svg(languages, repository_count, title, subtitle):
         f'role="img" aria-labelledby="title desc">'
     )
 
+    # Fondo y borde
     elements.append(
         f'<title id="title">{html.escape(title)}</title>'
         f'<desc id="desc">'
         f'Distribución de lenguajes en {repository_count} repositorios.'
         f'</desc>'
         f'<rect width="100%" height="100%" rx="14" '
-        f'fill="#1a1b26" stroke="#414868"/>'
+        f'fill="{BACKGROUND_COLOR}" '
+        f'stroke="{BORDER_COLOR}" stroke-width="1.5"/>'
     )
 
+    # Título
     elements.append(
-        '<text x="28" y="39" fill="#c0caf5" '
+        '<text x="28" y="39" '
+        f'fill="{TEXT_COLOR}" '
         'font-size="21" font-weight="bold" '
         'font-family="Segoe UI, Arial, sans-serif">'
         f'{html.escape(title)}'
         '</text>'
     )
 
+    # Subtítulo
     elements.append(
-        '<text x="28" y="62" fill="#a9b1d6" '
+        '<text x="28" y="62" '
+        f'fill="{SECONDARY_TEXT_COLOR}" '
         'font-size="12" '
         'font-family="Segoe UI, Arial, sans-serif">'
         f'{html.escape(subtitle)}'
         '</text>'
     )
 
+    # Número de repositorios
     elements.append(
-        f'<text x="{width - 28}" y="39" text-anchor="end" '
-        f'fill="#7aa2f7" font-size="12" '
-        f'font-family="Segoe UI, Arial, sans-serif">'
-        f'{repository_count} repositories'
+        f'<text x="{width - 28}" y="39" '
+        'text-anchor="end" '
+        f'fill="{ACCENT_COLOR}" '
+        'font-size="12" '
+        'font-family="Segoe UI, Arial, sans-serif">'
+        f'{repository_count} repositorios'
         '</text>'
     )
 
+    # Configuración de las barras
     bar_x = 175
     bar_width = 330
     bar_height = 9
@@ -426,40 +452,50 @@ def generate_svg(languages, repository_count, title, subtitle):
 
         safe_language = html.escape(language)
 
+        # Indicador de color
         elements.append(
-            f'<circle cx="35" cy="{y - 5}" r="5" fill="{color}"/>'
+            f'<circle cx="35" cy="{y - 5}" '
+            f'r="5" fill="{color}"/>'
         )
 
+        # Nombre del lenguaje
         elements.append(
-            f'<text x="49" y="{y}" fill="#c0caf5" '
-            f'font-size="13" '
-            f'font-family="Segoe UI, Arial, sans-serif">'
+            f'<text x="49" y="{y}" '
+            f'fill="{TEXT_COLOR}" '
+            'font-size="13" '
+            'font-family="Segoe UI, Arial, sans-serif">'
             f'{safe_language}</text>'
         )
 
+        # Fondo de la barra
         elements.append(
             f'<rect x="{bar_x}" y="{y - 11}" '
             f'width="{bar_width}" height="{bar_height}" '
-            f'rx="4" fill="#292e42"/>'
+            f'rx="4.5" fill="{BAR_BACKGROUND_COLOR}"/>'
         )
 
+        # Barra proporcional
         elements.append(
             f'<rect x="{bar_x}" y="{y - 11}" '
             f'width="{bar_width * byte_count / max_bytes:.2f}" '
-            f'height="{bar_height}" rx="4" fill="{color}"/>'
+            f'height="{bar_height}" '
+            f'rx="4.5" fill="{color}"/>'
         )
 
+        # Porcentaje
         elements.append(
             f'<text x="{width - 28}" y="{y}" '
-            f'text-anchor="end" fill="#a9b1d6" '
-            f'font-size="12" '
-            f'font-family="Segoe UI, Arial, sans-serif">'
+            'text-anchor="end" '
+            f'fill="{SECONDARY_TEXT_COLOR}" '
+            'font-size="12" '
+            'font-family="Segoe UI, Arial, sans-serif">'
             f'{percentage:.1f}%</text>'
         )
 
     elements.append("</svg>")
 
     return "\n".join(elements)
+
 
 
 # ============================================================
