@@ -7,12 +7,12 @@
 <text x="49" y="105" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">Java</text>
 <rect x="175" y="94" width="330" height="9" rx="4.5" fill="#434C5E"/>
 <rect x="175" y="94" width="330.00" height="9" rx="4.5" fill="#A3BE8C"/>
-<text x="652" y="105" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">20.2%</text>
+<text x="652" y="105" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">20.1%</text>
 <circle cx="35" cy="142" r="5" fill="#B48EAD"/>
 <text x="49" y="147" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">C#</text>
 <rect x="175" y="136" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="136" width="316.80" height="9" rx="4.5" fill="#B48EAD"/>
-<text x="652" y="147" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">19.4%</text>
+<rect x="175" y="136" width="319.78" height="9" rx="4.5" fill="#B48EAD"/>
+<text x="652" y="147" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">19.5%</text>
 <circle cx="35" cy="184" r="5" fill="#88C0D0"/>
 <text x="49" y="189" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">C</text>
 <rect x="175" y="178" width="330" height="9" rx="4.5" fill="#434C5E"/>
@@ -27,7 +27,7 @@
 <text x="49" y="273" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">JavaScript</text>
 <rect x="175" y="262" width="330" height="9" rx="4.5" fill="#434C5E"/>
 <rect x="175" y="262" width="156.49" height="9" rx="4.5" fill="#EBCB8B"/>
-<text x="652" y="273" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">9.6%</text>
+<text x="652" y="273" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">9.5%</text>
 <circle cx="35" cy="310" r="5" fill="#EBCB8B"/>
 <text x="49" y="315" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">SQL</text>
 <rect x="175" y="304" width="330" height="9" rx="4.5" fill="#434C5E"/>
