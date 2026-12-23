@@ -7,50 +7,50 @@
 <text x="49" y="105" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">C#</text>
 <rect x="175" y="94" width="330" height="9" rx="4.5" fill="#434C5E"/>
 <rect x="175" y="94" width="330.00" height="9" rx="4.5" fill="#B48EAD"/>
-<text x="652" y="105" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">16.8%</text>
+<text x="652" y="105" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">16.7%</text>
 <circle cx="35" cy="142" r="5" fill="#A3BE8C"/>
 <text x="49" y="147" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">Java</text>
 <rect x="175" y="136" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="136" width="325.46" height="9" rx="4.5" fill="#A3BE8C"/>
-<text x="652" y="147" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">16.6%</text>
+<rect x="175" y="136" width="325.28" height="9" rx="4.5" fill="#A3BE8C"/>
+<text x="652" y="147" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">16.4%</text>
 <circle cx="35" cy="184" r="5" fill="#BF616A"/>
 <text x="49" y="189" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">HTML</text>
 <rect x="175" y="178" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="178" width="251.88" height="9" rx="4.5" fill="#BF616A"/>
-<text x="652" y="189" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">12.9%</text>
+<rect x="175" y="178" width="251.74" height="9" rx="4.5" fill="#BF616A"/>
+<text x="652" y="189" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">12.7%</text>
 <circle cx="35" cy="226" r="5" fill="#88C0D0"/>
 <text x="49" y="231" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">C</text>
 <rect x="175" y="220" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="220" width="202.89" height="9" rx="4.5" fill="#88C0D0"/>
-<text x="652" y="231" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">10.4%</text>
+<rect x="175" y="220" width="202.77" height="9" rx="4.5" fill="#88C0D0"/>
+<text x="652" y="231" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">10.2%</text>
 <circle cx="35" cy="268" r="5" fill="#D08770"/>
 <text x="49" y="273" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">Python</text>
 <rect x="175" y="262" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="262" width="156.51" height="9" rx="4.5" fill="#D08770"/>
-<text x="652" y="273" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">8.0%</text>
+<rect x="175" y="262" width="156.42" height="9" rx="4.5" fill="#D08770"/>
+<text x="652" y="273" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">7.9%</text>
 <circle cx="35" cy="310" r="5" fill="#EBCB8B"/>
 <text x="49" y="315" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">JavaScript</text>
 <rect x="175" y="304" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="304" width="154.34" height="9" rx="4.5" fill="#EBCB8B"/>
-<text x="652" y="315" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">7.9%</text>
+<rect x="175" y="304" width="154.25" height="9" rx="4.5" fill="#EBCB8B"/>
+<text x="652" y="315" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">7.8%</text>
 <circle cx="35" cy="352" r="5" fill="#EBCB8B"/>
 <text x="49" y="357" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">SQL</text>
 <rect x="175" y="346" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="346" width="152.97" height="9" rx="4.5" fill="#EBCB8B"/>
-<text x="652" y="357" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">7.8%</text>
+<rect x="175" y="346" width="152.88" height="9" rx="4.5" fill="#EBCB8B"/>
+<text x="652" y="357" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">7.7%</text>
 <circle cx="35" cy="394" r="5" fill="#D08770"/>
 <text x="49" y="399" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">C++</text>
 <rect x="175" y="388" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="388" width="137.09" height="9" rx="4.5" fill="#D08770"/>
-<text x="652" y="399" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">7.0%</text>
+<rect x="175" y="388" width="137.01" height="9" rx="4.5" fill="#D08770"/>
+<text x="652" y="399" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">6.9%</text>
 <circle cx="35" cy="436" r="5" fill="#B48EAD"/>
 <text x="49" y="441" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">CSS</text>
 <rect x="175" y="430" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="430" width="114.68" height="9" rx="4.5" fill="#B48EAD"/>
-<text x="652" y="441" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">5.9%</text>
+<rect x="175" y="430" width="134.48" height="9" rx="4.5" fill="#B48EAD"/>
+<text x="652" y="441" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">6.8%</text>
 <circle cx="35" cy="478" r="5" fill="#B48EAD"/>
 <text x="49" y="483" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">Kotlin</text>
 <rect x="175" y="472" width="330" height="9" rx="4.5" fill="#434C5E"/>
-<rect x="175" y="472" width="93.23" height="9" rx="4.5" fill="#B48EAD"/>
-<text x="652" y="483" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">4.8%</text>
+<rect x="175" y="472" width="93.17" height="9" rx="4.5" fill="#B48EAD"/>
+<text x="652" y="483" text-anchor="end" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">4.7%</text>
 </svg>
