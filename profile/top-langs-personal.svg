@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="197" viewBox="0 0 680 197" role="img" aria-labelledby="title desc">
-<title id="title">Lenguajes de proyectos personales</title><desc id="desc">Distribución de lenguajes en 1 repositorios.</desc><rect width="100%" height="100%" rx="14" fill="#2E3440" stroke="#4C566A" stroke-width="1.5"/>
+<title id="title">Lenguajes de proyectos personales</title><desc id="desc">Distribución de lenguajes en 2 repositorios.</desc><rect width="100%" height="100%" rx="14" fill="#2E3440" stroke="#4C566A" stroke-width="1.5"/>
 <text x="28" y="39" fill="#ECEFF4" font-size="21" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Lenguajes de proyectos personales</text>
 <text x="28" y="62" fill="#D8DEE9" font-size="12" font-family="Segoe UI, Arial, sans-serif">Lucia-C-M · Repositorios propios</text>
-<text x="652" y="39" text-anchor="end" fill="#88C0D0" font-size="12" font-family="Segoe UI, Arial, sans-serif">1 repositorios</text>
+<text x="652" y="39" text-anchor="end" fill="#88C0D0" font-size="12" font-family="Segoe UI, Arial, sans-serif">2 repositorios</text>
 <circle cx="35" cy="100" r="5" fill="#D08770"/>
 <text x="49" y="105" fill="#ECEFF4" font-size="13" font-family="Segoe UI, Arial, sans-serif">Python</text>
 <rect x="175" y="94" width="330" height="9" rx="4.5" fill="#434C5E"/>
